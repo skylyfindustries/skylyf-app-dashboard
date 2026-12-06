@@ -125,6 +125,7 @@ export default function ClientDetail() {
                   <tr key={u._id}>
                     <td>
                       <Ic icon={User}>{u.name}</Ic>
+                      {u.disabled && <span className="muted"> (disabled)</span>}
                     </td>
                     <td>
                       <Ic icon={u.role === "technician" ? Wrench : ShieldCheck}>

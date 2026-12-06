@@ -10,6 +10,7 @@ export default function UserModal({ companyId, user, onClose, onDone }) {
       email: f.email,
       phone: f.phone,
       ...(f.password && { password: f.password }),
+      ...(user && { disabled: f.status === "disabled" }),
     };
     await (user
       ? api(`/admin/users/${user._id}`, { method: "PATCH", body })
@@ -37,6 +38,14 @@ export default function UserModal({ companyId, user, onClose, onDone }) {
       <Field label="Phone">
         <input name="phone" defaultValue={user?.phone} />
       </Field>
+      {user && (
+        <Field label="Account">
+          <select name="status" defaultValue={user.disabled ? "disabled" : "active"}>
+            <option value="active">Active</option>
+            <option value="disabled">Disabled (cannot sign in)</option>
+          </select>
+        </Field>
+      )}
       <Field
         label={user ? "New password (leave blank to keep)" : "Password (min 8)"}
       >
