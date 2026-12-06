@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     port: 8080,
     hmr: { overlay: false },
-    proxy: { "/api": { target: process.env.BACKEND_URL || "http://localhost:4500", changeOrigin: true } },
+    proxy: { "/api": { target: process.env.BACKEND_URL || "https://backend.skylyf.net", changeOrigin: true } },
   },
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
 });
